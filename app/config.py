@@ -22,4 +22,11 @@ TOP_K = 8  # sections sent to Claude
 RRF_K = 60  # reciprocal rank fusion constant
 
 # Generation
-LLM_TIMEOUT_SECONDS = 45  # the contract allows 60 per request
+LLM_EFFORT = os.getenv("LLM_EFFORT", "medium")  # how hard Claude thinks: low | medium | high
+LLM_MAX_TOKENS = 16000  # room for thinking plus the JSON answer
+
+# Time limits. The contract allows 60 s per request; we stop at 55 s to leave a margin.
+# One /ask can make two Claude calls (the second only if no quote checks out),
+# so each call gets at most 40 s, and never more than the time left.
+REQUEST_BUDGET_SECONDS = 55
+LLM_TIMEOUT_SECONDS = 40

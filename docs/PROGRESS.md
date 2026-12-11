@@ -6,8 +6,8 @@ If a session is cut off, resume from here.
 ## Current status
 
 - **Stage:** M2 (skeleton) complete and committed (not pushed).
-- **M4** committed. **M5** (`validate.py`) in progress.
-- **Next:** Samuel approves the M5 commit, then M6 (`llm.py`).
+- **M6** committed. **M7** in progress: first, fix the slow startup.
+- **Next:** `main.py` and `run.py`, then live tests (needs Samuel's key in `.env` and approval for paid calls).
 - **Deadline:** portal closes 12 Dec 2026, 1:20 PM Lagos time. Own target: early afternoon, 11 Dec.
 
 ## How we work
@@ -33,6 +33,9 @@ If a session is cut off, resume from here.
 | D4 | Embedding model: `BAAI/bge-small-en-v1.5`, local via fastembed | Accurate enough for 48 sections, free, no extra key | `all-MiniLM-L6-v2`; paid embedding API |
 | D6 | Keep top-k at 8 | Build first, evaluate after: no tuning on the test questions before M9, so the report stays honest | Raise to 10 or 12 |
 | D7 | Quote check order: exact in cited section → exact elsewhere in same document (fix section number) → repair only if similarity above 0.85 → drop | At 0.6 a quote was "repaired" into a sentence proving a different fact | Threshold only; section fix only |
+| D8 | Effort `medium` (env `LLM_EFFORT`) | Enough reasoning for two-policy questions, faster and cheaper than high | low; high |
+| D9 | No refusal fallback; a safety decline returns 500 | HR text is unlikely to trigger one; avoids beta API code | Server-side fallback |
+| D10 | Keep the partial-answer rule in the prompt | Answer the covered part and say what isn't covered, instead of all-or-nothing | Remove it |
 | D5 | Default Claude model: `claude-sonnet-5-5` | Good balance of cost and quality for the multi-policy questions | Haiku 5.5; Opus 5.5 |
 
 ## Citation rules (from the API contract, section 3)
@@ -55,7 +58,7 @@ These must go into the prompt and be checked during evaluation.
 | M3 | `config.py`, `ingest.py` | 48 sections load | Done |
 | M4 | `retriever.py` | Right sections returned, including both for Q11 and Q12 | Done |
 | M5 | `validate.py` | Exact quotes pass, near-misses repaired, invented ones dropped | Done |
-| M6 | `llm.py` | Prompt and schema reviewed by Samuel | |
+| M6 | `llm.py` | Prompt and schema reviewed by Samuel | Done |
 | M7 | `main.py`, `run.py` | `/health`, an answer, a refusal and a 422 work with `curl` | |
 | M8 | `tests/test_api.py` | All pass without a key | |
 | M9 | Evaluation, run and reviewed together | `results.csv` with honest outcomes | |
@@ -85,4 +88,8 @@ These must go into the prompt and be checked during evaluation.
 - M4: added `app/retriever.py` (BM25 + bge-small embeddings, RRF k=60, top 8). First run downloaded the embedding model.
 - Retrieval check on all 15 questions: the expected section is ranked 1st for every answerable question except Q7 (06#2 ranked 2nd). Q12: 07#4 1st, 01#6 2nd. Q11: 04#4 1st, but 05#3 (approvals) only 8th, the last slot that reaches Claude. Q13 to Q15 return unrelated sections, as expected; refusing is Claude's job.
 - Samuel chose D6 = keep top-k at 8, and set the rule: no tuning on test results before M9. Restored `docs/API_CONTRACT.md` to the original. Committed M4.- M5: added `app/validate.py` (normalise like the grader, exact check, difflib repair above 0.6, otherwise drop). Checked with 6 made-up quotes.
-- Found a flaw: a real quote cited under the wrong section was "repaired" (similarity 0.71) into a different fact from that section (hotel limit became per diem). A repair can change what the citation proves. Raised as D7.- Samuel chose D7 = option C. Re-ran the 6 examples: the wrong-section quote now becomes 04#4 with its original text; the other five unchanged.
+- Found a flaw: a real quote cited under the wrong section was "repaired" (similarity 0.71) into a different fact from that section (hotel limit became per diem). A repair can change what the citation proves. Raised as D7.- Samuel chose D7 = option C. Re-ran the 6 examples: the wrong-section quote now becomes 04#4 with its original text; the other five unchanged.- Committed M5 (`Add quote validation with section correction and strict repair`).
+- M6: added `app/llm.py` (system prompt with the contract's citation rules, JSON schema via structured outputs, error mapping to `LLMError`). Updated `config.py`: effort setting, 55 s request budget, 40 s per Claude call, SDK retries off (so retries can't exceed 60 s).
+- Checked offline that the installed SDK accepts `output_config` and has the error classes used.
+- Prompt preview with a made-up question ("Can I claim a taxi fare from a client visit?"): retrieval did not return 04#6, the section that mentions taxis. Logged as a known retrieval weakness for the README; not tuned (D6).
+- Startup was very slow (about 5 minutes) even though the model was already cached. Likely an online check to Hugging Face at load time. Must be fixed or explained before M7, because the grader starts the service.- Samuel approved the prompt, D8 = medium, D9 = no fallback, D10 = keep partial answers. Committed M6.
