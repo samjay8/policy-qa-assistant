@@ -8,8 +8,8 @@ If a session is cut off, resume from here.
 - **Stage:** M2 (skeleton) complete and committed (not pushed).
 - **M6** committed. **M7** in progress: first, fix the slow startup.
 - `main.py` and `run.py` written; `/health` and all 422 cases pass. Not committed.
-- **M7** committed. **M8** (contract tests) in progress.
-- **Next:** Samuel reviews the tests.
+- **M8** committed. **M9** (evaluation, together) in progress: drafting expected answers.
+- **Next:** Samuel reviews `eval/expected.json` and the grading rules (D12, D13).
 - **Deadline:** portal closes 12 Dec 2026, 1:20 PM Lagos time. Own target: early afternoon, 11 Dec.
 
 ## How we work
@@ -22,6 +22,7 @@ If a session is cut off, resume from here.
 - Build first, evaluate after. Milestone checks only confirm the code works; nothing is tuned on the 15 test questions before M9.
 - The evaluation is run and reviewed together, row by row. No tuning to perfection, no hard-coded answers.
 - No Claude attribution lines in commits or pull requests.
+- Commands and README use `python3`, not `python`.
 - Never print, log or commit the API key. Samuel puts it in `.env` himself.
 - Environment: WSL (Ubuntu), Python 3.12.3. Development venv: `~/.venvs/policy-qa` (activate with `source ~/.venvs/policy-qa/bin/activate`). The old `.venv` in the repo folder is unused.
 
@@ -63,7 +64,7 @@ These must go into the prompt and be checked during evaluation.
 | M5 | `validate.py` | Exact quotes pass, near-misses repaired, invented ones dropped | Done |
 | M6 | `llm.py` | Prompt and schema reviewed by Samuel | Done |
 | M7 | `main.py`, `run.py` | `/health`, an answer, a refusal and a 422 work with `curl` | Done |
-| M8 | `tests/test_api.py` | All pass without a key | |
+| M8 | `tests/test_api.py` | All pass without a key | Done |
 | M9 | Evaluation, run and reviewed together | `results.csv` with honest outcomes | |
 | M10 | README, optional write-up | Setup, models, design reasons, limitations, summary counts | |
 | M11 | Secret scan of history, fresh-clone test | A clean clone runs from the README alone | |
@@ -86,18 +87,29 @@ These must go into the prompt and be checked during evaluation.
 - Samuel approved the install. Installed `requirements.txt` into `.venv` (over 10 minutes, slow writes to the Windows drive from WSL). All ten packages import.
 - Pinned the installed versions in `requirements.txt`.
 - Samuel approved the first commit, with all of `docs/` and no Claude attribution line. Scanned the files for keys beforehand: none found.
-- M3: added `app/__init__.py`, `app/config.py`, `app/ingest.py`. `python -m app.ingest` loads 48 sections from 10 documents. The notice and version header above section 1 of each file are not indexed.- Committed M3 (`Add settings and section-level policy loader`), no attribution line.
+- M3: added `app/__init__.py`, `app/config.py`, `app/ingest.py`. `python -m app.ingest` loads 48 sections from 10 documents. The notice and version header above section 1 of each file are not indexed.
+- Committed M3 (`Add settings and section-level policy loader`), no attribution line.
 - Noticed `docs/API_CONTRACT.md` shows as modified: formatting only (trailing spaces, table alignment), probably the editor's auto-format. Not reverted; asked Samuel.
 - M4: added `app/retriever.py` (BM25 + bge-small embeddings, RRF k=60, top 8). First run downloaded the embedding model.
 - Retrieval check on all 15 questions: the expected section is ranked 1st for every answerable question except Q7 (06#2 ranked 2nd). Q12: 07#4 1st, 01#6 2nd. Q11: 04#4 1st, but 05#3 (approvals) only 8th, the last slot that reaches Claude. Q13 to Q15 return unrelated sections, as expected; refusing is Claude's job.
-- Samuel chose D6 = keep top-k at 8, and set the rule: no tuning on test results before M9. Restored `docs/API_CONTRACT.md` to the original. Committed M4.- M5: added `app/validate.py` (normalise like the grader, exact check, difflib repair above 0.6, otherwise drop). Checked with 6 made-up quotes.
-- Found a flaw: a real quote cited under the wrong section was "repaired" (similarity 0.71) into a different fact from that section (hotel limit became per diem). A repair can change what the citation proves. Raised as D7.- Samuel chose D7 = option C. Re-ran the 6 examples: the wrong-section quote now becomes 04#4 with its original text; the other five unchanged.- Committed M5 (`Add quote validation with section correction and strict repair`).
+- Samuel chose D6 = keep top-k at 8, and set the rule: no tuning on test results before M9. Restored `docs/API_CONTRACT.md` to the original. Committed M4.
+- M5: added `app/validate.py` (normalise like the grader, exact check, difflib repair above 0.6, otherwise drop). Checked with 6 made-up quotes.
+- Found a flaw: a real quote cited under the wrong section was "repaired" (similarity 0.71) into a different fact from that section (hotel limit became per diem). A repair can change what the citation proves. Raised as D7.
+- Samuel chose D7 = option C. Re-ran the 6 examples: the wrong-section quote now becomes 04#4 with its original text; the other five unchanged.
+- Committed M5 (`Add quote validation with section correction and strict repair`).
 - M6: added `app/llm.py` (system prompt with the contract's citation rules, JSON schema via structured outputs, error mapping to `LLMError`). Updated `config.py`: effort setting, 55 s request budget, 40 s per Claude call, SDK retries off (so retries can't exceed 60 s).
 - Checked offline that the installed SDK accepts `output_config` and has the error classes used.
 - Prompt preview with a made-up question ("Can I claim a taxi fare from a client visit?"): retrieval did not return 04#6, the section that mentions taxis. Logged as a known retrieval weakness for the README; not tuned (D6).
-- Startup was very slow (about 5 minutes) even though the model was already cached. Likely an online check to Hugging Face at load time. Must be fixed or explained before M7, because the grader starts the service.- Samuel approved the prompt, D8 = medium, D9 = no fallback, D10 = keep partial answers. Committed M6.- Startup investigation: online Hugging Face check costs about 3 s; the real cost is importing libraries from `/mnt/c` (23 s warm, about 4 to 5 min cold after WSL restarts). Specific to running from the Windows drive; a normal Linux clone is fast. Earlier guess (online check) was wrong.
+- Startup was very slow (about 5 minutes) even though the model was already cached. Likely an online check to Hugging Face at load time. Must be fixed or explained before M7, because the grader starts the service.
+- Samuel approved the prompt, D8 = medium, D9 = no fallback, D10 = keep partial answers. Committed M6.
+- Startup investigation: online Hugging Face check costs about 3 s; the real cost is importing libraries from `/mnt/c` (23 s warm, about 4 to 5 min cold after WSL restarts). Specific to running from the Windows drive; a normal Linux clone is fast. Earlier guess (online check) was wrong.
 - M7: added `app/main.py` (loads everything at startup; `/health`; `/ask` with search → Claude → quote check → one strict retry → 500 if still unverified; 422 and 500 handlers returning `{"error": ...}`) and `run.py`.
 - Live checks (no key, no paid calls): `/health` 200; empty, blank, missing, 1001 characters, not JSON and a number all give 422; a valid question gives 500. Startup took about 4 min 20 s.
-- Bug found: with no key the SDK raises `TypeError` at request time, so the 500 said "Internal server error". Fixed: `get_client` checks `ANTHROPIC_API_KEY` first and gives a clear message. Server stopped.- Samuel chose D11 = A and created `.env` (checked filled in and ignored by Git, without printing it). Created `~/.venvs/policy-qa` and installed requirements.
+- Bug found: with no key the SDK raises `TypeError` at request time, so the 500 said "Internal server error". Fixed: `get_client` checks `ANTHROPIC_API_KEY` first and gives a clear message. Server stopped.
+- Samuel chose D11 = A and created `.env` (checked filled in and ignored by Git, without printing it). Created `~/.venvs/policy-qa` and installed requirements.
 - Startup with the new venv: about 27 s (was about 4 min 20 s).
-- 2 approved paid calls, made-up questions: "How many paid study days do I get each year?" answered correctly with 2 exact quotes from 07#3 (5.4 s). "How many days of bereavement leave do I get?" refused correctly (1.5 s).- Samuel approved; committed M7 (`Add FastAPI service with /health and /ask endpoints`).
+- 2 approved paid calls, made-up questions: "How many paid study days do I get each year?" answered correctly with 2 exact quotes from 07#3 (5.4 s). "How many days of bereavement leave do I get?" refused correctly (1.5 s).
+- Samuel approved; committed M7 (`Add FastAPI service with /health and /ask endpoints`).
+- M8: added `tests/test_api.py`, 19 tests (health, answered and refused shapes, exact echo, section correction, strict retry, 500 for unverifiable answers, 6 kinds of 422, non-JSON body, 1000-character limit, provider failure, missing key, unexpected crash). Claude and search are faked; a guard fails any test that tries a real call. First run: 18/19, the failure was the test client re-raising crashes (test fix only). Second run: 19/19 in 12 s with the key removed from the environment.
+- `.vscode/` appeared (editor settings); left uncommitted, asked Samuel.
+- Samuel: use `python3` in commands. Added `.vscode/` to `.gitignore`. Committed M8.
