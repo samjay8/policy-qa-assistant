@@ -1,6 +1,6 @@
 # Company Policy Q&A Assistant
 
-A small RAG service that answers employee questions using only the 10 company policy documents in `data/policies/`. Every answer cites the policy section it comes from, with a quote copied word for word. If the policies doesn't cover a question, the service will say so instead of guessing.
+A small RAG service that answers employee questions using only the 10 company policy documents in `data/policies/`. Every answer cites the policy section it comes from, with a quote copied word for word. If the policies don't cover a question, the service will say so instead of guessing.
 
 It follows `docs/API_CONTRACT.md`: `GET /health` and `POST /ask` on port 8000.
 
@@ -51,7 +51,7 @@ You can also open `http://localhost:8000/docs` in a browser to send requests fro
 python3 -m pytest -v
 ```
 
-The 19 tests check the API contract: response shapes, refusals, citation checks, 422 and 500 errors. Claude and the search are replaced by fakes, so there was no need for an API key or paid calls for tests. 
+The 19 tests check the API contract: response shapes, refusals, citation checks, 422 and 500 errors. Claude and the search are replaced by fakes, so there was no need for an API key or paid calls for tests.
 
 ## Models used
 
