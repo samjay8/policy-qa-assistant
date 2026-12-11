@@ -6,7 +6,8 @@ If a session is cut off, resume from here.
 ## Current status
 
 - **Stage:** M2 (skeleton) complete and committed (not pushed).
-- **Next:** M3 (`config.py`, `ingest.py`), waiting for Samuel's go-ahead.
+- **M3** (`config.py`, `ingest.py`) written and verified, not yet committed.
+- **Next:** Samuel reviews M3 and approves the commit, then M4 (`retriever.py`).
 - **Deadline:** portal closes 12 Dec 2026, 1:20 PM Lagos time. Own target: early afternoon, 11 Dec.
 
 ## How we work
@@ -48,7 +49,7 @@ These must go into the prompt and be checked during evaluation.
 |---|---|---|---|
 | M1 | Read docs and repo, agree understanding and plan | Plan agreed | Done |
 | M2 | Folders, `.gitignore`, `.env.example`, `requirements.txt`, install, first commit | Packages import; `.env` and `.venv` ignored | Done |
-| M3 | `config.py`, `ingest.py` | 48 sections load | |
+| M3 | `config.py`, `ingest.py` | 48 sections load | Done |
 | M4 | `retriever.py` | Right sections returned, including both for Q11 and Q12 | |
 | M5 | `validate.py` | Exact quotes pass, near-misses repaired, invented ones dropped | |
 | M6 | `llm.py` | Prompt and schema reviewed by Samuel | |
@@ -76,3 +77,4 @@ These must go into the prompt and be checked during evaluation.
 - Samuel approved the install. Installed `requirements.txt` into `.venv` (over 10 minutes, slow writes to the Windows drive from WSL). All ten packages import.
 - Pinned the installed versions in `requirements.txt`.
 - Samuel approved the first commit, with all of `docs/` and no Claude attribution line. Scanned the files for keys beforehand: none found.
+- M3: added `app/__init__.py`, `app/config.py`, `app/ingest.py`. `python -m app.ingest` loads 48 sections from 10 documents. The notice and version header above section 1 of each file are not indexed.
