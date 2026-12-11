@@ -7,7 +7,9 @@ If a session is cut off, resume from here.
 
 - **Stage:** M2 (skeleton) complete and committed (not pushed).
 - **M6** committed. **M7** in progress: first, fix the slow startup.
-- **Next:** `main.py` and `run.py`, then live tests (needs Samuel's key in `.env` and approval for paid calls).
+- `main.py` and `run.py` written; `/health` and all 422 cases pass. Not committed.
+- **M7** committed. **M8** (contract tests) in progress.
+- **Next:** Samuel reviews the tests.
 - **Deadline:** portal closes 12 Dec 2026, 1:20 PM Lagos time. Own target: early afternoon, 11 Dec.
 
 ## How we work
@@ -21,7 +23,7 @@ If a session is cut off, resume from here.
 - The evaluation is run and reviewed together, row by row. No tuning to perfection, no hard-coded answers.
 - No Claude attribution lines in commits or pull requests.
 - Never print, log or commit the API key. Samuel puts it in `.env` himself.
-- Environment: WSL (Ubuntu), Python 3.12.3 in `.venv`.
+- Environment: WSL (Ubuntu), Python 3.12.3. Development venv: `~/.venvs/policy-qa` (activate with `source ~/.venvs/policy-qa/bin/activate`). The old `.venv` in the repo folder is unused.
 
 ## Decisions
 
@@ -36,6 +38,7 @@ If a session is cut off, resume from here.
 | D8 | Effort `medium` (env `LLM_EFFORT`) | Enough reasoning for two-policy questions, faster and cheaper than high | low; high |
 | D9 | No refusal fallback; a safety decline returns 500 | HR text is unlikely to trigger one; avoids beta API code | Server-side fallback |
 | D10 | Keep the partial-answer rule in the prompt | Answer the covered part and say what isn't covered, instead of all-or-nothing | Remove it |
+| D11 | Development venv at `~/.venvs/policy-qa` (Linux disk) | Imports from `/mnt/c` made startup take minutes | Move the whole project; change nothing |
 | D5 | Default Claude model: `claude-sonnet-5-5` | Good balance of cost and quality for the multi-policy questions | Haiku 5.5; Opus 5.5 |
 
 ## Citation rules (from the API contract, section 3)
@@ -59,7 +62,7 @@ These must go into the prompt and be checked during evaluation.
 | M4 | `retriever.py` | Right sections returned, including both for Q11 and Q12 | Done |
 | M5 | `validate.py` | Exact quotes pass, near-misses repaired, invented ones dropped | Done |
 | M6 | `llm.py` | Prompt and schema reviewed by Samuel | Done |
-| M7 | `main.py`, `run.py` | `/health`, an answer, a refusal and a 422 work with `curl` | |
+| M7 | `main.py`, `run.py` | `/health`, an answer, a refusal and a 422 work with `curl` | Done |
 | M8 | `tests/test_api.py` | All pass without a key | |
 | M9 | Evaluation, run and reviewed together | `results.csv` with honest outcomes | |
 | M10 | README, optional write-up | Setup, models, design reasons, limitations, summary counts | |
@@ -92,4 +95,9 @@ These must go into the prompt and be checked during evaluation.
 - M6: added `app/llm.py` (system prompt with the contract's citation rules, JSON schema via structured outputs, error mapping to `LLMError`). Updated `config.py`: effort setting, 55 s request budget, 40 s per Claude call, SDK retries off (so retries can't exceed 60 s).
 - Checked offline that the installed SDK accepts `output_config` and has the error classes used.
 - Prompt preview with a made-up question ("Can I claim a taxi fare from a client visit?"): retrieval did not return 04#6, the section that mentions taxis. Logged as a known retrieval weakness for the README; not tuned (D6).
-- Startup was very slow (about 5 minutes) even though the model was already cached. Likely an online check to Hugging Face at load time. Must be fixed or explained before M7, because the grader starts the service.- Samuel approved the prompt, D8 = medium, D9 = no fallback, D10 = keep partial answers. Committed M6.
+- Startup was very slow (about 5 minutes) even though the model was already cached. Likely an online check to Hugging Face at load time. Must be fixed or explained before M7, because the grader starts the service.- Samuel approved the prompt, D8 = medium, D9 = no fallback, D10 = keep partial answers. Committed M6.- Startup investigation: online Hugging Face check costs about 3 s; the real cost is importing libraries from `/mnt/c` (23 s warm, about 4 to 5 min cold after WSL restarts). Specific to running from the Windows drive; a normal Linux clone is fast. Earlier guess (online check) was wrong.
+- M7: added `app/main.py` (loads everything at startup; `/health`; `/ask` with search → Claude → quote check → one strict retry → 500 if still unverified; 422 and 500 handlers returning `{"error": ...}`) and `run.py`.
+- Live checks (no key, no paid calls): `/health` 200; empty, blank, missing, 1001 characters, not JSON and a number all give 422; a valid question gives 500. Startup took about 4 min 20 s.
+- Bug found: with no key the SDK raises `TypeError` at request time, so the 500 said "Internal server error". Fixed: `get_client` checks `ANTHROPIC_API_KEY` first and gives a clear message. Server stopped.- Samuel chose D11 = A and created `.env` (checked filled in and ignored by Git, without printing it). Created `~/.venvs/policy-qa` and installed requirements.
+- Startup with the new venv: about 27 s (was about 4 min 20 s).
+- 2 approved paid calls, made-up questions: "How many paid study days do I get each year?" answered correctly with 2 exact quotes from 07#3 (5.4 s). "How many days of bereavement leave do I get?" refused correctly (1.5 s).- Samuel approved; committed M7 (`Add FastAPI service with /health and /ask endpoints`).

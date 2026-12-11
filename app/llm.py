@@ -1,5 +1,7 @@
 """Ask Claude to answer from the retrieved sections, as JSON that matches a fixed schema."""
 
+import os
+
 import anthropic
 from pydantic import BaseModel, ValidationError
 
@@ -97,12 +99,13 @@ def get_client() -> anthropic.Anthropic:
     """Created on first use, so the service can start (and tests can run) without a key."""
     global _client
     if _client is None:
-        try:
-            # max_retries=0: the SDK would otherwise retry up to twice, and three
-            # attempts could run past the 60-second limit.
-            _client = anthropic.Anthropic(max_retries=0)
-        except Exception as error:
-            raise LLMError("Model provider is not configured (is ANTHROPIC_API_KEY set?)") from error
+        # Checked here because the SDK only notices a missing key when it sends
+        # a request, and then raises a TypeError rather than an API error.
+        if not os.getenv("ANTHROPIC_API_KEY"):
+            raise LLMError("Model provider is not configured: ANTHROPIC_API_KEY is not set")
+        # max_retries=0: the SDK would otherwise retry up to twice, and three
+        # attempts could run past the 60-second limit.
+        _client = anthropic.Anthropic(max_retries=0)
     return _client
 
 
