@@ -1,0 +1,19 @@
+# Web service
+fastapi==0.167.0
+uvicorn==0.56.0
+pydantic==2.14.4
+
+# Claude API
+anthropic==2.20.0
+
+# Retrieval
+fastembed==0.9.1
+rank-bm25==0.2.2
+numpy==2.5.5
+
+# Loads settings from .env
+python-dotenv==1.2.4
+
+# Tests
+pytest==9.2.0
+httpx==0.29.0
