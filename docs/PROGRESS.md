@@ -6,7 +6,7 @@ If a session is cut off, resume from here.
 ## Current status
 
 - **Stage:** M1 to M9 done and committed (not pushed). Evaluation: 12 correct, 3 correct_refusal (one run).
-- **Next:** M10, the README.
+- **Next:** M11: secret scan of files and Git history, fresh-clone test following the README. Optional `WRITEUP.md` after, if time allows.
 - **Run locally:** `source ~/.venvs/policy-qa/bin/activate`, then `python3 run.py`. Tests: `python3 -m pytest -v`.
 - **Deadline:** portal closes 12 Dec 2026, 1:20 PM Lagos time. Own target: early afternoon, 11 Dec.
 
@@ -67,7 +67,7 @@ These must go into the prompt and be checked during evaluation.
 | M7 | `main.py`, `run.py` | `/health`, an answer, a refusal and a 422 work with `curl` | Done |
 | M8 | `tests/test_api.py` | All pass without a key | Done |
 | M9 | Evaluation, run and reviewed together | `results.csv` with honest outcomes | Done |
-| M10 | README, optional write-up | Setup, models, design reasons, limitations, summary counts | |
+| M10 | README, optional write-up | Setup, models, design reasons, limitations, summary counts | Done (README; write-up optional) |
 | M11 | Secret scan of history, fresh-clone test | A clean clone runs from the README alone | |
 | M12 | Demo video, 2–3 minutes: start the service, ask a few questions from the terminal | Recorded and ready to attach | |
 | M13 | Samuel pushes and submits | Submitted before the deadline | |
@@ -120,3 +120,6 @@ These must go into the prompt and be checked during evaluation.
 - Samuel asked about switching to a smaller model to get rid of variability. Checked the API reference: Haiku 5.5 also rejects a non-default `temperature` (400), and API version 2026-10-21 removes sampling settings on all models, so a smaller model would not make answers repeatable. Recommendation: keep Sonnet 5.5 (D5); mention Haiku as a cheaper option in the README. Awaiting Samuel's decision.
 - Samuel: "go with your view for all, and add the other view too". Wrote `eval/judgements.json`: Claude's outcome and note per row, plus `script_suggested` and, for Q1, Q10 and Q11, an `alternative` outcome (partially_correct) with its reason. `build` uses only `outcome` and `note`. Ran `build`: correct=12, correct_refusal=3. Awaiting Samuel's review of the rows he wants to change.
 - Samuel: keep Sonnet (D14) and keep all outcomes for now. Committed M9.
+- Opened the running service's `/docs` page for Samuel.
+- M10: drafted `README.md` (replaced the one-line placeholder): setup, try-it commands, settings, tests, models, design choices (splitting, retrieval, generation, citation check, refusal, time budget), evaluation method, limitations, layout, results last. Awaiting Samuel's review. The setup steps get tested from a fresh clone in M11.
+- Samuel edited the intro sentence himself. Chose: A = add a one-line evaluation summary near the top (done); B = keep the first-person voice; C = write the optional `WRITEUP.md` only if time allows after M11. Committed M10.
