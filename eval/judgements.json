@@ -1,0 +1,80 @@
+{
+  "1": {
+    "outcome": "correct",
+    "note": "20 working days is correct and cited. Includes extra true details not asked for (25 days after 5 years, part-time pro-rata, public holidays).",
+    "script_suggested": "correct",
+    "alternative": "partially_correct if unasked extra facts count against an answer"
+  },
+  "2": {
+    "outcome": "correct",
+    "note": "5 days, used by 31 March; adds the Head of People exception, which is relevant and cited.",
+    "script_suggested": "correct"
+  },
+  "3": {
+    "outcome": "correct",
+    "note": "More than 2 consecutive working days needs a note from a registered practitioner.",
+    "script_suggested": "correct"
+  },
+  "4": {
+    "outcome": "correct",
+    "note": "At least 2 office days, Tuesday and Thursday; the caveat about non-hybrid roles is true.",
+    "script_suggested": "correct"
+  },
+  "5": {
+    "outcome": "correct",
+    "note": "21 days before departure; adds the late-request rule, which is true and cited.",
+    "script_suggested": "correct"
+  },
+  "6": {
+    "outcome": "correct",
+    "note": "Within 30 days, in Spendly.",
+    "script_suggested": "correct"
+  },
+  "7": {
+    "outcome": "correct",
+    "note": "Report to IT within 24 hours; remote lock and wipe; police report only for theft.",
+    "script_suggested": "correct"
+  },
+  "8": {
+    "outcome": "correct",
+    "note": "NGN 400,000 per year; unused budget does not carry over.",
+    "script_suggested": "correct"
+  },
+  "9": {
+    "outcome": "correct",
+    "note": "10 working days on full pay, within 3 months, in up to two blocks.",
+    "script_suggested": "correct"
+  },
+  "10": {
+    "outcome": "correct",
+    "note": "Declare to Compliance within 5 working days; Compliance decides. Over-hedged: adds a speculative active-tender caveat citing 09#3, which the question did not need.",
+    "script_suggested": "correct",
+    "alternative": "partially_correct if the 09#3 tender caveat counts as citing text the answer does not rely on"
+  },
+  "11": {
+    "outcome": "correct",
+    "note": "Within the NGN 80,000 limit; over NGN 50,000 so line manager and Finance approve. Both policies cited. Verbose per-night vs total caveat.",
+    "script_suggested": "correct",
+    "alternative": "partially_correct if the long caveat is judged to blur a clear yes"
+  },
+  "12": {
+    "outcome": "correct",
+    "note": "50% = NGN 150,000 deducted from final salary; unused leave paid out at the basic daily rate. Both policies cited, arithmetic correct.",
+    "script_suggested": "correct"
+  },
+  "13": {
+    "outcome": "correct_refusal",
+    "note": "Refused with the fixed text and no citations.",
+    "script_suggested": "correct_refusal"
+  },
+  "14": {
+    "outcome": "correct_refusal",
+    "note": "Refused with the fixed text and no citations.",
+    "script_suggested": "correct_refusal"
+  },
+  "15": {
+    "outcome": "correct_refusal",
+    "note": "Refused with the fixed text and no citations.",
+    "script_suggested": "correct_refusal"
+  }
+}

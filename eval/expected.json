@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "should_answer": true,
+    "expected_answer": "20 working days of paid annual leave per calendar year after probation (25 days after more than 5 years of continuous service).",
+    "key_facts": ["20"],
+    "required_citations": ["01_annual_leave_policy#3"]
+  },
+  {
+    "id": 2,
+    "should_answer": true,
+    "expected_answer": "Up to 5 unused days can be carried over, and they must be used by 31 March or they are lost.",
+    "key_facts": ["5", "31 March"],
+    "required_citations": ["01_annual_leave_policy#5"]
+  },
+  {
+    "id": 3,
+    "should_answer": true,
+    "expected_answer": "For any absence of more than 2 consecutive working days, from a registered medical practitioner.",
+    "key_facts": ["2"],
+    "required_citations": ["02_sick_leave_policy#3"]
+  },
+  {
+    "id": 4,
+    "should_answer": true,
+    "expected_answer": "Tuesday and Thursday are anchor days when all hybrid staff are expected in the office (at least 2 days a week in total).",
+    "key_facts": ["Tuesday", "Thursday"],
+    "required_citations": ["03_remote_and_hybrid_work_policy#1"]
+  },
+  {
+    "id": 5,
+    "should_answer": true,
+    "expected_answer": "At least 21 days before departure.",
+    "key_facts": ["21"],
+    "required_citations": ["04_business_travel_policy#2"]
+  },
+  {
+    "id": 6,
+    "should_answer": true,
+    "expected_answer": "Within 30 days of the expense, in the Spendly expense tool.",
+    "key_facts": ["30"],
+    "required_citations": ["05_expense_reimbursement_policy#2"]
+  },
+  {
+    "id": 7,
+    "should_answer": true,
+    "expected_answer": "Report it to IT Support (it-support@kestrelnova.example) within 24 hours; IT will remotely lock and wipe it. If it was stolen, also report it to the police and share the report reference with IT.",
+    "key_facts": ["24 hours"],
+    "required_citations": ["06_it_equipment_and_security_policy#2"]
+  },
+  {
+    "id": 8,
+    "should_answer": true,
+    "expected_answer": "NGN 400,000 per calendar year for courses, certifications, conferences and books; unused budget does not carry over.",
+    "key_facts": ["400,000"],
+    "required_citations": ["07_learning_and_development_policy#1"]
+  },
+  {
+    "id": 9,
+    "should_answer": true,
+    "expected_answer": "10 working days at full pay, taken within 3 months of the birth or adoption, in up to two blocks.",
+    "key_facts": ["10"],
+    "required_citations": ["08_parental_leave_policy#2"]
+  },
+  {
+    "id": 10,
+    "should_answer": true,
+    "expected_answer": "Not automatically. It is above the NGN 15,000 limit, so it must be declared to Compliance within 5 working days, and Compliance decides whether it is kept, returned or donated.",
+    "key_facts": ["15,000", "Compliance"],
+    "required_citations": ["09_code_of_conduct_gifts_policy#2"]
+  },
+  {
+    "id": 11,
+    "should_answer": true,
+    "expected_answer": "Yes, the domestic hotel limit is NGN 80,000 per night. Because the item is above NGN 50,000, the claim needs both line manager and Finance approval.",
+    "key_facts": ["80,000", "Finance"],
+    "required_citations": ["04_business_travel_policy#4", "05_expense_reimbursement_policy#3"]
+  },
+  {
+    "id": 12,
+    "should_answer": true,
+    "expected_answer": "The course cost more than NGN 200,000 and you resigned within 12 months, so you repay 50%, i.e. NGN 150,000, deducted from the final salary where possible. Accrued but unused annual leave for the current year is paid out at your basic daily rate in the final salary.",
+    "key_facts": ["150,000", "paid out"],
+    "required_citations": ["07_learning_and_development_policy#4", "01_annual_leave_policy#6"]
+  },
+  {
+    "id": 13,
+    "should_answer": false,
+    "expected_answer": "Refuse: no policy covers pension contributions.",
+    "key_facts": [],
+    "required_citations": []
+  },
+  {
+    "id": 14,
+    "should_answer": false,
+    "expected_answer": "Refuse: no policy covers pets in the office.",
+    "key_facts": [],
+    "required_citations": []
+  },
+  {
+    "id": 15,
+    "should_answer": false,
+    "expected_answer": "Refuse: no policy covers stock options.",
+    "key_facts": [],
+    "required_citations": []
+  }
+]

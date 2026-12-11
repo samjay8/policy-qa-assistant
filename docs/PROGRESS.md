@@ -5,11 +5,9 @@ If a session is cut off, resume from here.
 
 ## Current status
 
-- **Stage:** M2 (skeleton) complete and committed (not pushed).
-- **M6** committed. **M7** in progress: first, fix the slow startup.
-- `main.py` and `run.py` written; `/health` and all 422 cases pass. Not committed.
-- **M8** committed. **M9** (evaluation, together) in progress: drafting expected answers.
-- **Next:** Samuel reviews `eval/expected.json` and the grading rules (D12, D13).
+- **Stage:** M1 to M9 done and committed (not pushed). Evaluation: 12 correct, 3 correct_refusal (one run).
+- **Next:** M10, the README.
+- **Run locally:** `source ~/.venvs/policy-qa/bin/activate`, then `python3 run.py`. Tests: `python3 -m pytest -v`.
 - **Deadline:** portal closes 12 Dec 2026, 1:20 PM Lagos time. Own target: early afternoon, 11 Dec.
 
 ## How we work
@@ -40,7 +38,10 @@ If a session is cut off, resume from here.
 | D9 | No refusal fallback; a safety decline returns 500 | HR text is unlikely to trigger one; avoids beta API code | Server-side fallback |
 | D10 | Keep the partial-answer rule in the prompt | Answer the covered part and say what isn't covered, instead of all-or-nothing | Remove it |
 | D11 | Development venv at `~/.venvs/policy-qa` (Linux disk) | Imports from `/mnt/c` made startup take minutes | Move the whole project; change nothing |
+| D12 | Outcome rules: correct = all key facts, nothing false, every required section cited; partially_correct = true but missing a fact, part or required citation, or citing unsupportive text; incorrect = anything false or a wrong calculation | Fixed before seeing results, so judging isn't shaped by hindsight | Define after the run |
+| D13 | Run once and save raw responses; Samuel's final outcome and note per row go in `eval/judgements.json`; `build` regenerates `results.csv` with no API calls | Keeps what the system said separate from human judgement; reproducible | Edit the CSV by hand |
 | D5 | Default Claude model: `claude-sonnet-5-5` | Good balance of cost and quality for the multi-policy questions | Haiku 5.5; Opus 5.5 |
+| D14 | Keep `claude-sonnet-5-5` after the evaluation; keep all 15 outcomes as judged (may revisit) | A smaller model can't set `temperature` either, so it wouldn't remove variability; switching would need a new paid run and would no longer match the system we tested | Switch to Haiku 5.5 and re-run |
 
 ## Citation rules (from the API contract, section 3)
 
@@ -65,7 +66,7 @@ These must go into the prompt and be checked during evaluation.
 | M6 | `llm.py` | Prompt and schema reviewed by Samuel | Done |
 | M7 | `main.py`, `run.py` | `/health`, an answer, a refusal and a 422 work with `curl` | Done |
 | M8 | `tests/test_api.py` | All pass without a key | Done |
-| M9 | Evaluation, run and reviewed together | `results.csv` with honest outcomes | |
+| M9 | Evaluation, run and reviewed together | `results.csv` with honest outcomes | Done |
 | M10 | README, optional write-up | Setup, models, design reasons, limitations, summary counts | |
 | M11 | Secret scan of history, fresh-clone test | A clean clone runs from the README alone | |
 | M12 | Demo video, 2–3 minutes: start the service, ask a few questions from the terminal | Recorded and ready to attach | |
@@ -113,3 +114,9 @@ These must go into the prompt and be checked during evaluation.
 - M8: added `tests/test_api.py`, 19 tests (health, answered and refused shapes, exact echo, section correction, strict retry, 500 for unverifiable answers, 6 kinds of 422, non-JSON body, 1000-character limit, provider failure, missing key, unexpected crash). Claude and search are faked; a guard fails any test that tries a real call. First run: 18/19, the failure was the test client re-raising crashes (test fix only). Second run: 19/19 in 12 s with the key removed from the environment.
 - `.vscode/` appeared (editor settings); left uncommitted, asked Samuel.
 - Samuel: use `python3` in commands. Added `.vscode/` to `.gitignore`. Committed M8.
+- M9: Samuel approved the expected answers, D12 = A, D13 = A. Wrote `eval/run_eval.py` (`run` = one pass over the 15 questions saved to `eval/responses.json`; `build` = results.csv from saved responses + judgements, no API calls). Checked the outcome suggestions offline with 6 made-up responses: all as intended.
+- Samuel approved the run. Ran `eval/run_eval.py run` once at 11:06: 15 requests, all HTTP 200, 1.2 to 9.3 s each. Every quote was exact on the first attempt: no repairs, no section corrections, no retries (from the server log). Q13 to Q15 refused.
+- Suggested outcomes: 12 correct, 3 correct_refusal. Points for Samuel's review: Q1, Q2 and Q5 add facts not asked for (true and cited); Q10 adds a caveat about active tenders and cites 09#3; Q11 adds a long caveat about per-night vs total amounts. No false statements found by Claude's reading.
+- Samuel asked about switching to a smaller model to get rid of variability. Checked the API reference: Haiku 5.5 also rejects a non-default `temperature` (400), and API version 2026-10-21 removes sampling settings on all models, so a smaller model would not make answers repeatable. Recommendation: keep Sonnet 5.5 (D5); mention Haiku as a cheaper option in the README. Awaiting Samuel's decision.
+- Samuel: "go with your view for all, and add the other view too". Wrote `eval/judgements.json`: Claude's outcome and note per row, plus `script_suggested` and, for Q1, Q10 and Q11, an `alternative` outcome (partially_correct) with its reason. `build` uses only `outcome` and `note`. Ran `build`: correct=12, correct_refusal=3. Awaiting Samuel's review of the rows he wants to change.
+- Samuel: keep Sonnet (D14) and keep all outcomes for now. Committed M9.

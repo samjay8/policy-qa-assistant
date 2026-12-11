@@ -1,0 +1,349 @@
+[
+  {
+    "id": 1,
+    "question": "How many days of annual leave do I get after my probation ends?",
+    "status": 200,
+    "seconds": 9.3,
+    "body": {
+      "question": "How many days of annual leave do I get after my probation ends?",
+      "answered": true,
+      "answer": "Full-time employees get 20 working days of paid annual leave per calendar year after completing probation. If you have more than 5 years of continuous service, you get 25 working days. Part-time employees receive leave in proportion to their contracted hours. Public holidays are in addition to this.",
+      "citations": [
+        {
+          "doc_id": "01_annual_leave_policy",
+          "section": "3",
+          "quote": "Full-time employees receive **20 working days** of paid annual leave per calendar year after completing probation."
+        },
+        {
+          "doc_id": "01_annual_leave_policy",
+          "section": "3",
+          "quote": "Employees with more than 5 years of continuous service receive **25 working days**."
+        },
+        {
+          "doc_id": "01_annual_leave_policy",
+          "section": "3",
+          "quote": "Part-time employees receive leave in proportion to their contracted hours."
+        },
+        {
+          "doc_id": "01_annual_leave_policy",
+          "section": "3",
+          "quote": "Public holidays are in addition to annual leave."
+        }
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "question": "How many unused leave days can I carry over into next year, and when do I have to use them?",
+    "status": 200,
+    "seconds": 3.6,
+    "body": {
+      "question": "How many unused leave days can I carry over into next year, and when do I have to use them?",
+      "answered": true,
+      "answer": "You can carry over up to 5 unused annual leave days into the next calendar year. They must be used by 31 March, or any carried-over days not used by then are lost. Days above the 5-day limit are lost at year end unless the Head of People approves an exception in writing.",
+      "citations": [
+        {
+          "doc_id": "01_annual_leave_policy",
+          "section": "5",
+          "quote": "Up to **5 unused days** may be carried over into the next calendar year."
+        },
+        {
+          "doc_id": "01_annual_leave_policy",
+          "section": "5",
+          "quote": "Carried-over days must be used by **31 March**; any carried-over days not used by then are lost."
+        },
+        {
+          "doc_id": "01_annual_leave_policy",
+          "section": "5",
+          "quote": "Days above the 5-day limit are lost at the end of the year unless the Head of People approves an exception in writing."
+        }
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "question": "When do I need a medical certificate for sick leave?",
+    "status": 200,
+    "seconds": 6.6,
+    "body": {
+      "question": "When do I need a medical certificate for sick leave?",
+      "answered": true,
+      "answer": "You need a medical certificate from a registered medical practitioner for any absence of more than 2 consecutive working days.",
+      "citations": [
+        {
+          "doc_id": "02_sick_leave_policy",
+          "section": "3",
+          "quote": "A medical certificate from a registered medical practitioner is required for any absence of **more than 2 consecutive working days**."
+        }
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "question": "Which days am I expected to be in the office?",
+    "status": 200,
+    "seconds": 3.7,
+    "body": {
+      "question": "Which days am I expected to be in the office?",
+      "answered": true,
+      "answer": "If you are in a hybrid role, you work from the Lagos office at least 2 days per week. Tuesday and Thursday are anchor days, when all hybrid staff are expected in the office. Other days may be worked from home with your line manager's agreement. The policies do not cover office attendance for non-hybrid roles.",
+      "citations": [
+        {
+          "doc_id": "03_remote_and_hybrid_work_policy",
+          "section": "1",
+          "quote": "Employees in hybrid roles work from the Lagos office at least **2 days per week**."
+        },
+        {
+          "doc_id": "03_remote_and_hybrid_work_policy",
+          "section": "1",
+          "quote": "**Tuesday and Thursday** are anchor days: all hybrid staff are expected in the office on these days."
+        },
+        {
+          "doc_id": "03_remote_and_hybrid_work_policy",
+          "section": "1",
+          "quote": "Other days may be worked from home with the line manager's agreement."
+        }
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "question": "How far in advance do I need to request an international trip?",
+    "status": 200,
+    "seconds": 8.1,
+    "body": {
+      "question": "How far in advance do I need to request an international trip?",
+      "answered": true,
+      "answer": "International travel must be requested at least 21 days before departure. Late requests may be refused or may need Director approval.",
+      "citations": [
+        {
+          "doc_id": "04_business_travel_policy",
+          "section": "2",
+          "quote": "International travel must be requested at least **21 days** before departure."
+        },
+        {
+          "doc_id": "04_business_travel_policy",
+          "section": "2",
+          "quote": "Late requests may be refused or may need Director approval."
+        }
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "question": "What is the deadline for submitting an expense claim?",
+    "status": 200,
+    "seconds": 2.3,
+    "body": {
+      "question": "What is the deadline for submitting an expense claim?",
+      "answered": true,
+      "answer": "Submit expense claims in the Spendly expense tool within 30 days of the expense.",
+      "citations": [
+        {
+          "doc_id": "05_expense_reimbursement_policy",
+          "section": "2",
+          "quote": "Submit claims in the Spendly expense tool within **30 days** of the expense."
+        }
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "question": "I lost my work laptop. What should I do?",
+    "status": 200,
+    "seconds": 2.5,
+    "body": {
+      "question": "I lost my work laptop. What should I do?",
+      "answered": true,
+      "answer": "Report the lost laptop to IT Support (it-support@kestrelnova.example) within 24 hours. IT will remotely lock and wipe the device. The policies only require a police report for theft, in which case the report reference must also be shared with IT.",
+      "citations": [
+        {
+          "doc_id": "06_it_equipment_and_security_policy",
+          "section": "2",
+          "quote": "Report a lost or stolen device to IT Support (it-support@kestrelnova.example) **within 24 hours**."
+        },
+        {
+          "doc_id": "06_it_equipment_and_security_policy",
+          "section": "2",
+          "quote": "IT will remotely lock and wipe the device."
+        },
+        {
+          "doc_id": "06_it_equipment_and_security_policy",
+          "section": "2",
+          "quote": "Theft must also be reported to the police, and the report reference shared with IT."
+        }
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "question": "What is my yearly budget for training and courses?",
+    "status": 200,
+    "seconds": 2.4,
+    "body": {
+      "question": "What is my yearly budget for training and courses?",
+      "answered": true,
+      "answer": "Each permanent employee has a learning budget of NGN 400,000 per calendar year for courses, certifications, conferences and books. Unused budget does not carry over to the next year.",
+      "citations": [
+        {
+          "doc_id": "07_learning_and_development_policy",
+          "section": "1",
+          "quote": "Each permanent employee has a learning budget of **NGN 400,000 per calendar year** for courses, certifications, conferences and books."
+        },
+        {
+          "doc_id": "07_learning_and_development_policy",
+          "section": "1",
+          "quote": "Unused budget does not carry over."
+        }
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "question": "How much paternity leave do I get?",
+    "status": 200,
+    "seconds": 2.1,
+    "body": {
+      "question": "How much paternity leave do I get?",
+      "answered": true,
+      "answer": "Fathers and partners get 10 working days of paternity leave at full pay. It must be taken within 3 months of the child's birth or adoption and can be taken in up to two blocks.",
+      "citations": [
+        {
+          "doc_id": "08_parental_leave_policy",
+          "section": "2",
+          "quote": "Fathers and partners receive **10 working days** of paternity leave at full pay."
+        },
+        {
+          "doc_id": "08_parental_leave_policy",
+          "section": "2",
+          "quote": "It must be taken within **3 months** of the child's birth or adoption and may be taken in up to two blocks."
+        }
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "question": "A supplier sent me a gift worth NGN 25,000. Can I keep it?",
+    "status": 200,
+    "seconds": 3.0,
+    "body": {
+      "question": "A supplier sent me a gift worth NGN 25,000. Can I keep it?",
+      "answered": true,
+      "answer": "Not automatically. A gift above NGN 15,000 must be declared to Compliance within 5 working days, and Compliance decides whether you may keep it, return it or donate it. This applies only if the gift is not cash, a voucher or a gift card, which must never be accepted whatever the value. Also, if the supplier is in an active tender, hospitality from them must be refused; the policies do not say whether that rule extends to gifts.",
+      "citations": [
+        {
+          "doc_id": "09_code_of_conduct_gifts_policy",
+          "section": "2",
+          "quote": "Gifts above NGN 15,000 must be **declared to Compliance within 5 working days** (compliance@kestrelnova.example). Compliance decides whether the gift may be kept, returned or donated."
+        },
+        {
+          "doc_id": "09_code_of_conduct_gifts_policy",
+          "section": "2",
+          "quote": "Cash, vouchers and gift cards must never be accepted, whatever the value."
+        },
+        {
+          "doc_id": "09_code_of_conduct_gifts_policy",
+          "section": "3",
+          "quote": "Hospitality from a supplier during an active tender must be refused."
+        }
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "question": "I stayed in a hotel costing NGN 70,000 per night on a domestic work trip. Is that within the limit, and who needs to approve my claim?",
+    "status": 200,
+    "seconds": 3.7,
+    "body": {
+      "question": "I stayed in a hotel costing NGN 70,000 per night on a domestic work trip. Is that within the limit, and who needs to approve my claim?",
+      "answered": true,
+      "answer": "Yes, NGN 70,000 per night is within the domestic hotel limit of NGN 80,000 per night. For approval, items up to NGN 50,000 need line manager approval, and items above NGN 50,000 need both line manager and Finance approval. The policies do not say whether the approval threshold applies per night or to the total hotel bill, but a NGN 70,000 night is above NGN 50,000, so Finance approval in addition to your line manager would be needed if the item is counted per night (and a multi-night total would be higher still).",
+      "citations": [
+        {
+          "doc_id": "04_business_travel_policy",
+          "section": "4",
+          "quote": "Domestic hotels: maximum **NGN 80,000 per night**."
+        },
+        {
+          "doc_id": "05_expense_reimbursement_policy",
+          "section": "3",
+          "quote": "Items up to NGN 50,000: line manager approval."
+        },
+        {
+          "doc_id": "05_expense_reimbursement_policy",
+          "section": "3",
+          "quote": "Items **above NGN 50,000**: line manager **and** Finance approval."
+        }
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "question": "The company paid NGN 300,000 for my certification. If I resign 8 months after finishing it, what do I owe, and what happens to my unused annual leave?",
+    "status": 200,
+    "seconds": 3.1,
+    "body": {
+      "question": "The company paid NGN 300,000 for my certification. If I resign 8 months after finishing it, what do I owe, and what happens to my unused annual leave?",
+      "answered": true,
+      "answer": "Because the certification cost more than NGN 200,000 and you would resign within 12 months of completing it, you must repay 50% of the cost, which is NGN 150,000. This is deducted from your final salary where possible. Any accrued but unused annual leave for the current year is paid out at your basic daily rate in your final salary. Leave you took beyond what you had accrued would be deducted from the final salary.",
+      "citations": [
+        {
+          "doc_id": "07_learning_and_development_policy",
+          "section": "4",
+          "quote": "If the company pays for a single course or certification costing **more than NGN 200,000**, and the employee resigns within **12 months** of completing it, the employee must repay **50%** of the cost."
+        },
+        {
+          "doc_id": "07_learning_and_development_policy",
+          "section": "4",
+          "quote": "The amount is deducted from the final salary where possible."
+        },
+        {
+          "doc_id": "01_annual_leave_policy",
+          "section": "6",
+          "quote": "When employment ends, any accrued but unused annual leave for the current year is **paid out at the employee's basic daily rate** in the final salary."
+        },
+        {
+          "doc_id": "01_annual_leave_policy",
+          "section": "6",
+          "quote": "Leave taken in excess of the accrued amount is deducted from the final salary."
+        }
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "question": "What percentage of my salary does the company contribute to my pension?",
+    "status": 200,
+    "seconds": 1.7,
+    "body": {
+      "question": "What percentage of my salary does the company contribute to my pension?",
+      "answered": false,
+      "answer": "The policy documents do not contain information about this.",
+      "citations": []
+    }
+  },
+  {
+    "id": 14,
+    "question": "Can I bring my dog to the office?",
+    "status": 200,
+    "seconds": 1.2,
+    "body": {
+      "question": "Can I bring my dog to the office?",
+      "answered": false,
+      "answer": "The policy documents do not contain information about this.",
+      "citations": []
+    }
+  },
+  {
+    "id": 15,
+    "question": "What is the vesting schedule for employee stock options?",
+    "status": 200,
+    "seconds": 1.2,
+    "body": {
+      "question": "What is the vesting schedule for employee stock options?",
+      "answered": false,
+      "answer": "The policy documents do not contain information about this.",
+      "citations": []
+    }
+  }
+]
