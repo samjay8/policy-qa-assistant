@@ -6,8 +6,8 @@ If a session is cut off, resume from here.
 ## Current status
 
 - **Stage:** M2 (skeleton) complete and committed (not pushed).
-- **M3** (`config.py`, `ingest.py`) written and verified, not yet committed.
-- **Next:** Samuel reviews M3 and approves the commit, then M4 (`retriever.py`).
+- **M4** committed. **M5** (`validate.py`) in progress.
+- **Next:** Samuel reviews M5.
 - **Deadline:** portal closes 12 Dec 2026, 1:20 PM Lagos time. Own target: early afternoon, 11 Dec.
 
 ## How we work
@@ -17,6 +17,7 @@ If a session is cut off, resume from here.
 - Every file is explained, with likely interview questions and one-line answers.
 - Every action is logged here.
 - Ask before: installing packages, paid API calls (state how many), commits (show the message), pushes, deleting or overwriting files.
+- Build first, evaluate after. Milestone checks only confirm the code works; nothing is tuned on the 15 test questions before M9.
 - The evaluation is run and reviewed together, row by row. No tuning to perfection, no hard-coded answers.
 - No Claude attribution lines in commits or pull requests.
 - Never print, log or commit the API key. Samuel puts it in `.env` himself.
@@ -30,6 +31,7 @@ If a session is cut off, resume from here.
 | D2 | If no quote can be verified after one retry, return 500 | Contract: a failure must not look like a refusal (200 + `answered: false`) | Retry then refuse |
 | D3 | Source documents live in `docs/`; `data/` holds only the policies | Keeps what the service searches separate from project paperwork | Leave them in `data/` |
 | D4 | Embedding model: `BAAI/bge-small-en-v1.5`, local via fastembed | Accurate enough for 48 sections, free, no extra key | `all-MiniLM-L6-v2`; paid embedding API |
+| D6 | Keep top-k at 8 | Build first, evaluate after: no tuning on the test questions before M9, so the report stays honest | Raise to 10 or 12 |
 | D5 | Default Claude model: `claude-sonnet-5-5` | Good balance of cost and quality for the multi-policy questions | Haiku 5.5; Opus 5.5 |
 
 ## Citation rules (from the API contract, section 3)
@@ -50,7 +52,7 @@ These must go into the prompt and be checked during evaluation.
 | M1 | Read docs and repo, agree understanding and plan | Plan agreed | Done |
 | M2 | Folders, `.gitignore`, `.env.example`, `requirements.txt`, install, first commit | Packages import; `.env` and `.venv` ignored | Done |
 | M3 | `config.py`, `ingest.py` | 48 sections load | Done |
-| M4 | `retriever.py` | Right sections returned, including both for Q11 and Q12 | |
+| M4 | `retriever.py` | Right sections returned, including both for Q11 and Q12 | Done |
 | M5 | `validate.py` | Exact quotes pass, near-misses repaired, invented ones dropped | |
 | M6 | `llm.py` | Prompt and schema reviewed by Samuel | |
 | M7 | `main.py`, `run.py` | `/health`, an answer, a refusal and a 422 work with `curl` | |
@@ -77,4 +79,8 @@ These must go into the prompt and be checked during evaluation.
 - Samuel approved the install. Installed `requirements.txt` into `.venv` (over 10 minutes, slow writes to the Windows drive from WSL). All ten packages import.
 - Pinned the installed versions in `requirements.txt`.
 - Samuel approved the first commit, with all of `docs/` and no Claude attribution line. Scanned the files for keys beforehand: none found.
-- M3: added `app/__init__.py`, `app/config.py`, `app/ingest.py`. `python -m app.ingest` loads 48 sections from 10 documents. The notice and version header above section 1 of each file are not indexed.
+- M3: added `app/__init__.py`, `app/config.py`, `app/ingest.py`. `python -m app.ingest` loads 48 sections from 10 documents. The notice and version header above section 1 of each file are not indexed.- Committed M3 (`Add settings and section-level policy loader`), no attribution line.
+- Noticed `docs/API_CONTRACT.md` shows as modified: formatting only (trailing spaces, table alignment), probably the editor's auto-format. Not reverted; asked Samuel.
+- M4: added `app/retriever.py` (BM25 + bge-small embeddings, RRF k=60, top 8). First run downloaded the embedding model.
+- Retrieval check on all 15 questions: the expected section is ranked 1st for every answerable question except Q7 (06#2 ranked 2nd). Q12: 07#4 1st, 01#6 2nd. Q11: 04#4 1st, but 05#3 (approvals) only 8th, the last slot that reaches Claude. Q13 to Q15 return unrelated sections, as expected; refusing is Claude's job.
+- Samuel chose D6 = keep top-k at 8, and set the rule: no tuning on test results before M9. Restored `docs/API_CONTRACT.md` to the original. Committed M4.
