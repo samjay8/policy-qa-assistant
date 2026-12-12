@@ -68,7 +68,7 @@ These must go into the prompt and be checked during evaluation.
 | M8 | `tests/test_api.py` | All pass without a key | Done |
 | M9 | Evaluation, run and reviewed together | `results.csv` with honest outcomes | Done |
 | M10 | README, optional write-up | Setup, models, design reasons, limitations, summary counts | Done (README; write-up optional) |
-| M11 | Secret scan of history, fresh-clone test | A clean clone runs from the README alone | |
+| M11 | Secret scan of history, fresh-clone test | A clean clone runs from the README alone | Done |
 | M12 | Demo video, 2–3 minutes: start the service, ask a few questions from the terminal | Recorded and ready to attach | |
 | M13 | Samuel pushes and submits | Submitted before the deadline | |
 
@@ -127,3 +127,8 @@ These must go into the prompt and be checked during evaluation.
 - M11 secret scan (files + all 10 commits): no key-like patterns; `.env` never committed and ignored; the real key (searched by exact value, count only) found 0 times in files, history and commit messages; no untracked files outside `.gitignore`. Scanner checked with a planted fake key: caught and masked. To repeat right before the push.
 - Stopped the service started for the evaluation.
 - M11 fresh-clone test in `~/m11-clone` (cloned from the local repo; GitHub not pushed yet), following the README: venv on Python 3.12.3, `pip install` OK (~1 min 15 s), tests 19/19 without a key, startup 24 s including the model download, `/health` 200, one paid `/ask` 200 in 4.2 s (20 working days, 4 exact quotes from 01#3), empty question 422, no errors in the server log. Not tested: the Windows PowerShell activation line, and cloning from GitHub (after Samuel pushes).
+- Samuel approved; committed M11 log and README fix. Deleted `~/m11-clone` (it held a copy of `.env`).
+- M12 demo setup: checked the demo commands (start, `ask` helper with `python3 -m json.tool`, health, empty question → 422) using free requests only; startup 24 s. Gave Samuel a two-terminal script: Q3 (simple answer), Q12 (two policies), Q13 (refusal), empty question (422). Samuel records.
+- Samuel changed the plan: Claude records a silent video, Samuel records the voice-over, Claude syncs them. Option A approved: installed asciinema 2.4.0 (pip, in `~/.venvs/demo-tools`) and agg 1.9.0 (`cargo install` from GitHub; crates.io failed). Nothing added to the project.
+- Recording = real service in tmux (server pane on top, client below), commands typed by a script, recorded with asciinema, rendered with agg + ffmpeg to 1920x1080 MP4. Two free trials first: the first found tmux dropping `;` from typed text (fixed by escaping it). Take 1 (3 paid calls) was good: Q3, Q12 (two policies, 4 exact quotes) and Q13 (refusal) all as expected, empty question 422. Length 2:10.
+- Saved `demo_silent.mp4`, the recording (`demo.cast`), timings and `CUE_SHEET.md` (segment times and suggested lines) in `C:\Users\samue\Videos\policy-qa-demo\` (outside the repo). Waiting for Samuel's voice recording.
