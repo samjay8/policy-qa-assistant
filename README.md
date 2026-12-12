@@ -6,6 +6,14 @@ It follows `docs/API_CONTRACT.md`: `GET /health` and `POST /ask` on port 8000.
 
 **Evaluation:** 12/12 correct answers and 3/3 correct refusals on the 15 test questions, from one run (see [Results](#results) and [Limitations](#limitations)).
 
+## Demo video
+
+[![Demo video: starting the service and asking questions from the terminal](docs/demo-preview.jpg)](https://github.com/samjay8/policy-qa-assistant/releases/download/demo/policy-qa-demo.mp4)
+
+**[Download the demo video (MP4, 2:19, 5.6 MB)](https://github.com/samjay8/policy-qa-assistant/releases/download/demo/policy-qa-demo.mp4)** · [Release page](https://github.com/samjay8/policy-qa-assistant/releases/tag/demo)
+
+The video starts the service, then asks a simple question with a citation, a question that needs two policies, a question the policies don't cover (refusal), and an empty question (rejected with 422).
+
 ## Setup
 
 You need Python 3.12 (tested; 3.10 or later should work) and an Anthropic API key.
@@ -156,7 +164,7 @@ run.py           starts the service
 tests/           contract tests (no API calls)
 eval/            evaluation script, expected answers, raw responses, judgements
 data/policies/   the 10 policy documents
-docs/            brief, API contract, test questions
+docs/            brief, API contract, test questions, demo preview image
 results.csv      evaluation results
 ```
 
