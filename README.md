@@ -156,7 +156,7 @@ run.py           starts the service
 tests/           contract tests (no API calls)
 eval/            evaluation script, expected answers, raw responses, judgements
 data/policies/   the 10 policy documents
-docs/            brief, API contract, test questions, progress log
+docs/            brief, API contract, test questions
 results.csv      evaluation results
 ```
 
